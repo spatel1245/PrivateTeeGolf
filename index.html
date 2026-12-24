@@ -151,7 +151,8 @@
             background-image: radial-gradient(circle at 50% 0%, rgba(11, 61, 46, 0.05) 0%, #ECE4D3 55%);
         }
         .glass-nav {
-            background: rgba(236, 228, 211, 0.9);
+            background: rgba(248, 239, 222, 0.97);
+            box-shadow: inset 0 3px #a95836;
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(26, 26, 23, 0.10);
         }
@@ -174,6 +175,85 @@
         .hero-grad {
             position: absolute; inset: 0; z-index: 1;
             background: linear-gradient(90deg, rgba(7,42,32,0.92) 0%, rgba(7,42,32,0.6) 45%, rgba(7,42,32,0.15) 100%);
+        }
+
+        .holiday-card {
+            background: #10392e;
+            color: #fbf3e0;
+            border: 1px solid #bb8057;
+            box-shadow: 0 18px 48px rgba(7, 28, 20, 0.45);
+        }
+
+        .holiday-card-art {
+            aspect-ratio: 2 / 1;
+        }
+
+        .holiday-card-body {
+            border-top: 1px solid #bb8057;
+        }
+
+        .holiday-accent {
+            color: #f1b88c;
+        }
+
+        .holiday-gift-link {
+            background: #f7e3c2;
+            color: #102e23;
+        }
+
+        .holiday-gift-link:hover {
+            background: #f1cda5;
+        }
+
+        .holiday-gift-link:focus-visible {
+            outline: 2px solid #fbf3e0;
+            outline-offset: 3px;
+        }
+
+        .holiday-trust-strip {
+            border-top: 2px solid #a95836;
+        }
+
+        @media (min-width: 1024px) {
+            .holiday-card {
+                background: #fbf3e0;
+                color: #10392e;
+                border: 2px solid #c78156;
+                padding: 10px;
+                box-shadow: 0 22px 55px rgba(7, 28, 20, 0.58);
+            }
+
+            .holiday-card-art {
+                border-radius: 8px;
+            }
+
+            .holiday-card-body {
+                border-top: 0;
+                padding: 1.25rem 1.25rem 1rem;
+            }
+
+            .holiday-card .holiday-accent {
+                color: #884529;
+            }
+
+            .holiday-gift-link {
+                background: #10392e;
+                color: #fbf3e0;
+            }
+
+            .holiday-gift-link:hover {
+                background: #18513f;
+            }
+
+            .holiday-gift-link:focus-visible {
+                outline-color: #10392e;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .holiday-card-art {
+                max-height: 160px;
+            }
         }
 
         .occ:hover .occ-arrow { transform: translateX(4px); }
@@ -279,22 +359,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </picture>
     <div class="hero-grad"></div>
 
-    <div class="relative z-10 max-w-6xl lg:max-w-7xl xl:max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 w-full">
-        <div class="max-w-2xl pt-24 pb-20 md:pt-36 md:pb-24 xl:py-28">
-            <aside aria-labelledby="egift-heading" class="mb-7 flex max-w-xl flex-col gap-3 rounded-2xl border border-brassL/60 bg-bone2 p-4 text-forest2 shadow-xl sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <div>
-                    <h2 id="egift-heading" class="font-serif text-2xl font-bold leading-tight">Give the gift of golf</h2>
-                    <p class="mt-1 text-sm text-muted">A last-minute gift, delivered by email.</p>
-                </div>
-                <a href="https://app.squareup.com/gift/ML1Y5TW2P3VRQ/order" data-square-egift target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-full bg-forest px-5 py-3 text-center text-sm font-bold text-bone2 transition hover:bg-forest2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">Buy an eGift Card</a>
-            </aside>
-
+    <div class="relative z-10 max-w-6xl lg:max-w-7xl xl:max-w-[1400px] mx-auto grid w-full items-center gap-8 px-4 pt-24 pb-20 sm:gap-10 md:px-6 md:pt-36 md:pb-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:px-8 xl:py-28">
+        <aside aria-labelledby="egift-heading" class="holiday-card w-full max-w-[34rem] overflow-hidden rounded-2xl lg:order-2 lg:justify-self-end">
+            <img src="images/holiday/golf-ball-ornament.jpg" alt="" width="1152" height="576" class="holiday-card-art block w-full object-cover">
+            <div class="holiday-card-body px-5 py-5 sm:px-7 sm:py-6">
+                <p class="holiday-accent mb-2 text-xs font-bold uppercase tracking-[.18em]">Holiday eGift Cards</p>
+                <h2 id="egift-heading" class="font-serif text-3xl font-semibold leading-tight sm:text-4xl">Give the gift of golf</h2>
+                <p class="mt-2 text-sm leading-relaxed sm:text-base">A last-minute gift, delivered by email.</p>
+                <a href="https://app.squareup.com/gift/ML1Y5TW2P3VRQ/order" data-square-egift target="_blank" rel="noopener noreferrer" class="holiday-gift-link mt-4 inline-flex min-h-[44px] items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-bold transition">
+                    Buy an eGift Card <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </aside>
+        <div class="max-w-2xl lg:order-1">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brassL/40 bg-forest2/40 backdrop-blur mb-7">
                 <span class="w-1.5 h-1.5 rounded-full bg-brassL animate-pulse"></span>
-                <span class="text-brassL text-[11px] uppercase kicker font-medium">Open 24/7/365</span>
+                <span class="holiday-accent text-[11px] uppercase kicker font-medium">Open 24/7/365</span>
             </div>
 
-            <h1 class="font-serif text-5xl md:text-7xl leading-[1.04] text-bone drop-shadow-lg">
+            <h1 class="font-serif text-[clamp(2.125rem,10.5vw,3rem)] lg:text-7xl leading-[1.04] text-bone drop-shadow-lg">
                 Your private bay.<br><span class="italic text-brassL">Any hour.</span>
             </h1>
 
@@ -312,7 +395,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <!-- TRUST STRIP -->
-<section class="bg-forest text-bone">
+<section class="holiday-trust-strip bg-forest text-bone">
     <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-bone/10">
         <div class="py-7 px-6 text-center"><p class="font-serif text-2xl text-brassL">24/7</p><p class="text-xs text-bone/70 mt-1 tracking-wide">Open every hour</p></div>
         <div class="py-7 px-6 text-center"><p class="font-serif text-2xl text-brassL">Private</p><p class="text-xs text-bone/70 mt-1 tracking-wide">The bay's all yours</p></div>
